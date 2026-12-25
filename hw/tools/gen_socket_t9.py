@@ -22,7 +22,7 @@ import power_copper
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NO_PART = {"U2"}
 CONSIGNED = {"C1550735": "Digi-Key / Mouser (5CEBA9F23C8N or 5CEFA9F23C8N; JLCPCB stock 0 on 2026-11-05)",
-             "C1550819": "broker (5CEFA9F23C7N: NTEMALL 159 at ~$274-310, Octopart ~$443; LCSC 0 on 2026-11-12)"}
+             "C1550779": "distributor or broker (5CEFA9F23I7N; JLCPCB stock 0 on 2026-12-24)"}
 STACK = {"socket3": "8 layers, stack JLC08161H-2116", "socket7": "8 layers, stack JLC08161H-2116"}
 ORDER = ("JLCPCB order: {}, 1.6 mm, ENIG, via-in-pad (POFV: U1, the converters and their inductors), PCBA both sides incl. BGA; U2: Mill-Max "
          "PGA header (551 socket 3 / 550 socket 7), soldered afterwards")
@@ -57,8 +57,8 @@ COMMON = {
 }
 EXTRA = {
     "socket3": {
-        # C7 (operator 2026-11-12): the bus pin loop misses timing on C8
-        ("FPGA_CycloneV_5CEFA9_F484", "FPGA_CycloneV_5CEFA9_F484_BGA"): "C1550819",
+        # I7 (operator 2026-12-25; C7N delisted): the bus pin loop misses timing on C8
+        ("FPGA_CycloneV_5CEFA9_F484", "FPGA_CycloneV_5CEFA9_F484_BGA"): "C1550779",
         ("1.33k", "R_0402_1005Metric"): "C2974006",
         ("100uF/6.3V", "C_1210_3225Metric"): "C49066",
         ("10k 1%", "R_0402_1005Metric"): "C25744",

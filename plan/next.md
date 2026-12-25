@@ -4,6 +4,19 @@ Goal (operator 2026-11-11): both boards routed, verified down to the FPGA build,
 with every gate passing. Read AGENTS.md first; details in plan/interposers.md (T5, T8, T9 status
 2026-11-11), plan/slot1_c2.md (Mu cartridge), plan/x86_core.md (M8).
 
+## Status 2026-12-25
+
+- Socket 3 is routed: 0 open, 0 DRC errors, bus copper within 50 mm of CLK (CLK has a 2.6 mm detour for RDY# / BRDY#).
+  FPGAcommon's `mlroute.py` closed the 15 connections the router search left.
+- The first complete board hung the 1.1 V core on one via (0.67 A) and its converters had no thermal vias. Switch
+  nodes are now poured on B.Cu; `hw/tools/power_copper.py` checks both in the fab gate. Core load assumed: 2.45 A.
+- Socket 3 FPGA: 5CEFA9F23I7N, C1550779, bought outside JLCPCB (operator 2026-12-25; the C7N is delisted). Valid only once
+  `rtl/build/s3/s3.ok` comes from an I7 build and `gen_socket_t9.py socket3` passes; the C7 build is kept in `rtl/build/s3_c7`.
+- C2 Mu is routed (2026-12-25): 0 open, 0 DRC errors, PCIe skew 0.000 mm, `gen_c2mu_s9.py` passes, files in
+  `hw/slot1-c2mu/fab/`. Not built, not tested. Its power copper was laid before the signals; `power_copper.py c2mu`
+  holds it: 12 V 3.2 A for 2.5 A, 1.8 V 1.0 A for 0.8 A (an In4 strip through U1). The transceivers' 3.3 V load
+  (0.5 A) is a guess. To buy elsewhere: 14 SN74GTL16612 for 2 boards; the FPGA has 18 pieces at JLCPCB.
+
 ## Running now (no action needed)
 
 - `fpgacpu-route.service` (user service, survives a reboot): routes socket 3, then the C2 Mu.
@@ -68,10 +81,10 @@ with every gate passing. Read AGENTS.md first; details in plan/interposers.md (T
   invalidate), the RDY# / BRDY# / BOFF# loop in one LUT level (bus-only build +0.985 / +0.968 ns).
   Snoop done 2026-11-12 (EADS# invalidation both modes, HITM# and the snoop write-back, plan/x86_core.md).
   WBINVD / INVD done 2026-11-12. Next: write-back bursts with CACHE#, SRESET with the M5 interrupt machinery. Every RTL change needs a new full build (`s3.ok`).
-- Speed grade: C7 (5CEFA9F23C7N) for socket 3 (operator 2026-11-12). The full C8 build with HITM#
+- Speed grade: I7 since 2026-12-25, before that C7 (operator 2026-11-12). The full C8 build with HITM#
   missed only the BRDY# / BOFF# pin loop (inputs -0.507 ns, outputs +0.907 ns); the full C7
   build of 4379a20 meets every clock (setup +0.828 ns, hold +0.269 ns; 80,374 ALMs, 71 %). The BOM takes LCSC
-  C1550819, consigned (broker stock).
+  C1550779, consigned.
 - Socket 7 (`gen_socket7_t8.py` fails on purpose: S_VCC3 feed of PS2 / U3 in the S_VCC2 area of
   In4; no FAST group, no internal-pull emulation): after socket 3 and the C2 Mu are fabricated.
 - Bench items: AS x4 boot from the 1 Gbit flash, JLCPCB placement preview by eye, GTL16612

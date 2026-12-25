@@ -1,4 +1,4 @@
-// socket3-cyclonev board top (hw/socket3-cyclonev, 5CEFA9F23C7): x86_core behind the Socket 3 bus
+// socket3-cyclonev board top (hw/socket3-cyclonev, 5CEFA9F23I7): x86_core behind the Socket 3 bus
 // unit, one port per pins.csv signal (board.py: A20M# -> a20m_n, M/IO# -> m_io_n, D7 -> d[7]).
 // Everything runs on the socket's CLK through a PLL in normal mode (the clock at the I/O registers
 // = the clock at the pin; the raw pin -> clock tree path would break input hold); PHASE moves it

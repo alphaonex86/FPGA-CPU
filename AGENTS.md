@@ -60,8 +60,8 @@ chipset, same sockets; source of `sockets/kicad/`).
 - Selected (authorized stock end of 2026): Altera Cyclone V E A9
   5CEBA9/5CEFA9F23C8N (preferred: 1.0 mm pitch, more logic); the Efinix
   Ti180 TI180G400C3 is dropped (rule above). Survey in `FPGAlist/README.md`.
-- Socket 3 board: speed grade C7, 5CEFA9F23C7N, same balls (operator, 2026-11-12: its bus
-  pin loop misses timing on C8).
+- Socket 3 board: speed grade I7, 5CEFA9F23I7N, same balls (operator, 2026-12-25: the C7N left
+  JLCPCB's catalogue; its bus pin loop misses timing on C8).
 
 ## Layout
 
