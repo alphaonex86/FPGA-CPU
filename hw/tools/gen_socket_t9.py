@@ -7,7 +7,7 @@ default 2 boards)
 Output: hw/<socket>-cyclonev/fab/: <name>-gerbers.zip, <name>-bom.csv, <name>-cpl.csv.
 U2 (the base footprint) is the Mill-Max PGA header, ordered from mill-max.com/pga with the base's
 pin pattern and soldered after assembly, not a JLCPCB part.
-Checks (exit 1): socket 3: the board against the vendor pin tables (check_board.py); kicad-cli DRC 0
+Checks (exit 1): socket 3: the board against the vendor pin tables (check_board.py), its converters' copper (power_copper.py); kicad-cli DRC 0
 errors and 0 unrouted; every part has an LCSC number and every
 number is used; live JLCPCB stock >= quantity x boards, except CONSIGNED parts.
 """
@@ -17,13 +17,14 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_board
 import jlcfab
+import power_copper
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NO_PART = {"U2"}
 CONSIGNED = {"C1550735": "Digi-Key / Mouser (5CEBA9F23C8N or 5CEFA9F23C8N; JLCPCB stock 0 on 2026-11-05)",
              "C1550819": "broker (5CEFA9F23C7N: NTEMALL 159 at ~$274-310, Octopart ~$443; LCSC 0 on 2026-11-12)"}
 STACK = {"socket3": "8 layers, stack JLC08161H-2116", "socket7": "8 layers, stack JLC08161H-2116"}
-ORDER = ("JLCPCB order: {}, 1.6 mm, ENIG, via-in-pad (POFV: U1), PCBA both sides incl. BGA; U2: Mill-Max "
+ORDER = ("JLCPCB order: {}, 1.6 mm, ENIG, via-in-pad (POFV: U1, the converters and their inductors), PCBA both sides incl. BGA; U2: Mill-Max "
          "PGA header (551 socket 3 / 550 socket 7), soldered afterwards")
 # (value, footprint) -> LCSC number, checked on JLCPCB 2026-11-05 (basic parts first): parts of both boards
 COMMON = {
@@ -102,6 +103,8 @@ def main():
     name = f"{socket}-cyclonev"
     if socket in check_board.BOARDS:
         check_board.run(socket)
+    if socket in power_copper.SPANS:
+        power_copper.run(socket)
     jlcfab.fab(ROOT / "hw" / name / f"{name}.kicad_pcb", COMMON | EXTRA[socket], NO_PART, CONSIGNED, boards,
                ORDER.format(STACK[socket]))
 
